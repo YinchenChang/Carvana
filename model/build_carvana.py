@@ -1,12 +1,12 @@
 # Carvana（CVNA）個股模型 v0.1（命題＋營收線＋收支平衡＋信用風險）
 # 規格：docs/plan/個股模型原則_命題加營收分部.md（命題模組 → 官方營收線 → 損益表 → 現金流與融資）。
-# 用法：python3 carvana/build_carvana.py raw.xlsx ；再以 LibreOffice headless 重算：
-#   soffice --headless --calc --convert-to xlsx --outdir <dir> raw.xlsx
+# 用法：bash model/build.sh <輸出.xlsx>（2026-12-18 起：輸入由 model/data/inputs/in.csv 擁有、事實由 model/data/facts/*.csv 擁有，
+#   公式由 tools/textdb/engine.py 計算；build.sh 把 tools/textdb/bin 放到 PATH 最前面，soffice 呼叫改由程式接手）
 # 金額：百萬美元（US$M）；每台金額：美元；台數：輛。會計年度＝曆年。
 # 工作表（順序固定）：README → In → Q → Thesis → PL → CF → Credit → Val → Recon → Sens → Sources
 # 環境變數 SENS_OVR＝JSON {In 鍵: 值}：只替換基準值（敏感度建置用，scripts/sens.py）；成品不設。
 # 環境變數 CVNA_ROWMAP＝路徑：輸出列號對照（產生 html.json 用）。
-import sys, os, json
+import sys, os, json, csv
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.workbook.defined_name import DefinedName
@@ -14,7 +14,48 @@ from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OVR = json.loads(os.environ.get("SENS_OVR", "{}"))
-F = json.load(open(os.path.join(HERE, "data", "carvana_facts_20261029.json"), encoding="utf-8"))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools", "textdb"))
+import textdb_inputs  # noqa: E402  輸入表：model/data/inputs/in.csv 擁有寫死的輸入列
+
+
+def _num(s):
+    s = s.strip()
+    if s == "":
+        return None
+    try:
+        return int(s)
+    except ValueError:
+        try:
+            return float(s)
+        except ValueError:
+            return s
+
+
+def load_facts(d):
+    """事實總帳（文字資料庫）：data/facts/quarterly.csv（季度＋年度）與 other.csv（其他分組）。回傳與舊 JSON 相同結構的 dict。"""
+    F = {"q": {}, "fy": {"years": [2024, 2025]}, "ytd_2026": {}}
+    with open(os.path.join(d, "quarterly.csv"), encoding="utf-8", newline="") as fh:
+        rd = csv.reader(fh); hd = next(rd)
+        F["quarters"] = hd[3:11]
+        for r in rd:
+            k = r[0]; v = [_num(x) for x in r[3:14]]
+            if any(x is not None for x in v[:8]):
+                F["q"][k] = v[:8]
+            if v[8] is not None:
+                F["ytd_2026"][k] = v[8]
+            if v[9] is not None:
+                F["fy"][k] = v[9:11]
+    with open(os.path.join(d, "other.csv"), encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            g = F.setdefault(r["group"], {}); v = _num(r["value"])
+            if r["i"] == "":
+                g[r["key"]] = v
+            else:
+                g.setdefault(r["key"], []).append(v)
+    return F
+
+
+F = load_facts(os.path.join(HERE, "data", "facts"))
 SENS_F = os.path.join(HERE, "data", "sens_v032.json")
 SENS = json.load(open(SENS_F, encoding="utf-8")) if (os.path.exists(SENS_F) and not OVR) else None
 VERSION = "0.3.2"
@@ -71,7 +112,7 @@ PR3 = "Carvana Q3 2026 股東信（8-K 2026-10-28 附件 99.1）"
 Q103 = "Carvana 10-Q Q3 2026（2026-10-28）"
 Q10 = "Carvana 10-Q Q2 2026（2026-07-29）"
 ABS = "Carvana Auto Receivables Trust 2026-P3 公開說明書 424B5（2026-08-20）Historical Performance（Bridgecrest 服務的管理組合）"
-FACTS = "carvana/data/carvana_facts_20261029.json"
+FACTS = "model/data/facts/quarterly.csv"
 
 sec("A. 股價、股數")
 inp("px", "現價（2026-10-28 盤後）", "US$", None, 63.99, None, "Interested-party", "StockStory（2026-10-28）：Q3 財報公布後盤後上漲 8.4% 至 63.99", "Andy 2026-10-29 指定用盤後價；推得收盤約 59.03；2026-10-26 收盤 56.61（stockanalysis）")
@@ -223,6 +264,7 @@ inp("moody_cov", "Moody's 升評門檻：（EBITDA − 資本支出）／利息�
 inp("sp_lev", "S&P 正向門檻：債務／EBITDA 低於", "x", None, 5.0, None, "Interested-party", "S&P 2025-03 升 B、展望正向（Investing.com 報導）", "—")
 inp("sp_focf", "S&P 正向門檻：FOCF／債務高於", "%", None, 0.05, None, "Interested-party", "同上", "—")
 
+rows = textdb_inputs.own(rows, __file__)
 r = 4
 for it in rows:
     if it[0] == "sec":

@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""LibreOffice 的替身：讓既有建置程式不用改，就改由 repo 內的程式計算（tools/textdb/recalc.py）。
+
+既有建置程式都是這樣呼叫 LibreOffice 來「重算存檔」：
+    soffice [-env:UserInstallation=…] --headless [--calc] --convert-to xlsx[:"Calc MS Excel 2007 XML"] --outdir <資料夾> <檔1.xlsx> [檔2.xlsx …]
+把本資料夾放到 PATH 最前面（export PATH="$PWD/tools/textdb/bin:$PATH"），同一道指令就改由程式計算：
+每個輸入檔的公式由 tools/textdb/engine.py 算出、寫回，輸出到 <資料夾>/<同檔名>.xlsx。
+另一種既有用法（minimax/scripts/recalc.py、tools/tokenomics/import_tokenomics.py）是用 Basic 巨集網址在原檔重算存檔：
+    soffice … vnd.sun.star.script:…RecalculateAndSave… file:///路徑/檔.xlsx
+替身遇到這種呼叫就把該檔由程式重算並原地覆寫。
+只支援轉成 xlsx 與 RecalculateAndSave 巨集；帶了檔案的其他用法報錯。沒有帶檔案的呼叫（--version、--terminate_after_init 之類）直接成功。未實作的函式（EOMONTH、TODAY 等）由 engine 報錯，不會算出值。
+"""
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RECALC = os.path.join(os.path.dirname(HERE), "recalc.py")
+
+
+def _fix_names(path):
+    """LibreOffice 存檔時會把「長得像儲存格位址」的名稱加底線（gm26 → _gm26；Excel 不接受這類名稱）。
+    實體 AI 的建置流程靠這個行為，所以替身照做：用 tools/model_governance/excel_names.py 的同一套規則，只改名稱文字，不動值。"""
+    sys.path.insert(0, os.path.dirname(HERE))  # Carvana repo：excel_names.py 放在 tools/textdb/
+    import excel_names
+    m = excel_names.fix(path)
+    if m:
+        print(f"名稱加底線（與 LibreOffice 存檔相同）：{', '.join(sorted(m))}")
+
+
+def main(argv):
+    outdir, conv, files = None, None, []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--convert-to":
+            conv = argv[i + 1]; i += 2; continue
+        if a == "--outdir":
+            outdir = argv[i + 1]; i += 2; continue
+        if a.startswith("-"):
+            i += 1; continue
+        if not a.startswith(("vnd.sun.star.script:", "file://")):
+            files.append(a)
+        i += 1
+    macro = [x for x in argv if x.startswith("vnd.sun.star.script:")]
+    if macro:
+        if "RecalculateAndSave" not in macro[0]:
+            print(f"soffice 替身不支援這個巨集：{macro[0]}", file=sys.stderr)
+            return 2
+        from urllib.parse import unquote, urlparse
+        rc = 0
+        for u in (x for x in argv if x.startswith("file://")):
+            path = unquote(urlparse(u).path)
+            tmp = path + ".recalc_tmp.xlsx"
+            r = subprocess.run([sys.executable, RECALC, path, tmp])
+            if r.returncode == 0:
+                os.replace(tmp, path)
+            else:
+                print(f"程式重算失敗：{path}", file=sys.stderr)
+                rc = 1
+        return rc
+    if conv is None:
+        if files:      # 帶了檔案卻不是「轉成 xlsx」也不是重算巨集：不支援，報錯，不默默當成功
+            print(f"soffice 替身不支援這種用法：{' '.join(argv)}", file=sys.stderr)
+            return 2
+        return 0       # 沒有檔案的呼叫（--version、--terminate_after_init 之類）沒有事要做
+    if not conv.lower().startswith("xlsx"):
+        print(f"soffice 替身只支援轉成 xlsx（收到 --convert-to {conv}）", file=sys.stderr)
+        return 2
+    outdir = outdir or os.getcwd()
+    os.makedirs(outdir, exist_ok=True)
+    rc = 0
+    for f in files:
+        dst = os.path.join(outdir, os.path.splitext(os.path.basename(f))[0] + ".xlsx")
+        r = subprocess.run([sys.executable, RECALC, f, dst])
+        if r.returncode != 0:
+            print(f"程式重算失敗：{f}", file=sys.stderr)
+            rc = 1
+        else:
+            _fix_names(dst)
+            print(f"convert {os.path.abspath(f)} -> {os.path.abspath(dst)} using tools/textdb/recalc.py")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
