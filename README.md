@@ -49,4 +49,4 @@ SEC_USER_AGENT = "carvana-dashboard/1.0 your-email@example.com"
 - If you add API keys or credentials later, store them in Community Cloud `Secrets`, not in the repository.
 
 ## 個股模型（`model/`）
-Carvana 個股模型（Excel＋HTML；命題＋營收線＋收支平衡＋信用風險），說明見 `model/README.md`。
+Carvana 個股模型（命題＋營收線＋收支平衡＋信用風險）：輸入與事實存 CSV（`model/data/`）、計算由程式執行（`tools/textdb/`），成品為活頁簿、模型展示頁與個股閱讀頁（`model/dist/`）。說明見 `model/README.md`。

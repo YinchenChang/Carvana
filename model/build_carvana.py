@@ -56,10 +56,10 @@ def load_facts(d):
 
 
 F = load_facts(os.path.join(HERE, "data", "facts"))
-SENS_F = os.path.join(HERE, "data", "sens_v032.json")
+SENS_F = os.path.join(HERE, "data", "sens_v040.json")
 SENS = json.load(open(SENS_F, encoding="utf-8")) if (os.path.exists(SENS_F) and not OVR) else None
-VERSION = "0.3.2"
-BUILD_DATE = "2026-10-29"
+VERSION = "0.4.0"
+BUILD_DATE = "2026-12-18"
 
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
 KEY = PatternFill("solid", fgColor="FFF2CC"); GREY = Font(color="808080"); RED = Font(color="C00000", bold=True)
@@ -701,7 +701,7 @@ for s in SC:
 # =====================================================================================
 CR = wb.create_sheet("Credit")
 CR["A1"] = "Credit — 信用風險六個角度：(1) 公司債信指標（三情境逐年）(2) 消費信用（管理組合）(3) 出售利得對損失與利差的敏感度 (4) 貸款去化與資金斷點 (5) 盈餘品質與關係人 (6) 清償順位與資產覆蓋；另附壓力格"
-CR["A2"] = "評等門檻為 Moody's（2025-10）與 S&P（2025-03）公開說法；2026 年評等動作未找到。所有比率以調整後 EBITDA（公司口徑）計，另列扣除貸款出售利得的版本"
+CR["A2"] = "評等門檻：Moody's 為 2025-10 升 B2 時的公開說法（2026 年動作未找到）；S&P 為 2026-12-04 升 BB 時的再升評門檻（債務／EBITDA 趨近 1.5x 且 FOCF／債務 > 25%；3x 以上有降評壓力）。所有比率以調整後 EBITDA（公司口徑）計，另列扣除貸款出售利得的版本"
 hdr(CR, 3, ["項目", "單位"] + [("FY%dA" % y if y == 2025 else "FY%dE" % y) for y in YRS])
 K = {s: {} for s in SC}
 row = 5
@@ -721,7 +721,7 @@ for s in SC:
     put_row(CR, Ks, row, "cov", "（EBITDA − 資本支出）／利息（利息為淨收入時標示）", "x", {yc(y): f"=IF(CF!{yc(y)}{Cs['int']}<=0,\"淨利息收入\",({yc(y)}{Ks['ebitda']}-CF!{yc(y)}{Cs['capex']})/CF!{yc(y)}{Cs['int']})" for y in yy}, "0.00"); row += 1
     put_row(CR, Ks, row, "focf", "自由現金流／債務", "%", {yc(y): f"=CF!{yc(y)}{Cs['fcf']}/{yc(y)}{Ks['debt']}" for y in yy}, "0.0%"); row += 1
     put_row(CR, Ks, row, "moody", "Moody's 升評門檻（兩項皆符合）", "—", {yc(y): f"=IF(AND({yc(y)}{Ks['lev']}<moody_lev,OR(CF!{yc(y)}{Cs['int']}<=0,({yc(y)}{Ks['ebitda']}-CF!{yc(y)}{Cs['capex']})/CF!{yc(y)}{Cs['int']}>moody_cov)),\"符合\",\"未符合\")" for y in yy}); row += 1
-    put_row(CR, Ks, row, "sp", "S&P 正向門檻（兩項皆符合）", "—", {yc(y): f"=IF(AND({yc(y)}{Ks['lev']}<sp_lev,{yc(y)}{Ks['focf']}>sp_focf),\"符合\",\"未符合\")" for y in yy}); row += 1
+    put_row(CR, Ks, row, "sp", "S&P 升評門檻（兩項皆符合）", "—", {yc(y): f"=IF(AND({yc(y)}{Ks['lev']}<sp_lev,{yc(y)}{Ks['focf']}>sp_focf),\"符合\",\"未符合\")" for y in yy}); row += 1
     put_row(CR, Ks, row, "take", "已承諾貸款去化 ÷ 貸款發放（Ally＋整批出售，每 12 個月）", "%", {yc(y): f"=(ally_cap+fp_unused/fp_yrs)/Thesis!{yc(y)}{T['orig']}" for y in (2026, 2027)}, "0%"); row += 1
     put_row(CR, Ks, row, "take2", "已承諾＋證券化年化量 ÷ 貸款發放", "%", {yc(y): f"=(ally_cap+fp_unused/fp_yrs+abs_rr)/Thesis!{yc(y)}{T['orig']}" for y in (2026, 2027)}, "0%"); row += 1
     put_row(CR, Ks, row, "cush", "股權緩衝：現價市值 ÷ 債務（2026 年；市場給債權人的保護）", "x", {yc(2026): f"=px*sh_fx/{yc(2026)}{Ks['debt']}"}, "0.0"); row += 1
@@ -888,11 +888,11 @@ V.cell(rv, 1, "機率加權市場隱含報酬率（IRR）"); V.cell(rv, 2, "%");
 rv += 1
 VR["res_hdr"] = rv; hdr(V, rv, ["結論", "單位", "值", "", "說明"]); rv += 1
 res = [("tp", "加權目標價", "US$", f"=SUMPRODUCT(C{VR['s_tp']}:E{VR['s_tp']},C{VR['prob']}:E{VR['prob']})", "0.00", "情境 25／50／25"),
-       ("px", "現價（2026-10-28 盤後）", "US$", "=px", "0.00", ""),
+       ("px", "現價（2026-12-17 收盤）", "US$", "=px", "0.00", ""),
        ("up", "上檔空間（加權目標價 ÷ 現價 − 1）", "%", f"=C{rv}/C{rv+1}-1", "+0.0%;-0.0%", ""),
        ("dcf_w", "加權每股價值：DCF", "US$", f"=SUMPRODUCT(C{VR['s_dcf']}:E{VR['s_dcf']},C{VR['prob']}:E{VR['prob']})", "0.00", ""),
        ("mult_w", "加權每股價值：倍數法", "US$", f"=SUMPRODUCT(C{VR['s_mult']}:E{VR['s_mult']},C{VR['prob']}:E{VR['prob']})", "0.00", ""),
-       ("an", "分析師平均目標價（對照）", "US$", "=an_tgt", "0.00", "TIKR 2026-10-13"),
+       ("an", "分析師平均目標價（對照）", "US$", "=an_tgt", "0.00", "MarketBeat 2026-12-14（24 位）"),
        ("req30", "市場隱含：2030 年須達到的調整後 EBITDA（市場 EV 以 WACC 滾至 2030 年 ÷ 適用倍數）", "US$M", f"=C{VR['mkt_ev']}*(1+C{VR['wacc']})^4/C{VR['mult']}", "#,##0", ""),
        ("b30", "情境 B 2030 年調整後 EBITDA", "US$M", f"=PL!{yc(2030)}{P['B']['ebitda']}", "#,##0", ""),
        ("req_u", "市場隱含：2030 年零售台數（以情境 B 2030 年每台 EBITDA 換算）", "輛", f"=C{rv+6}/(C{rv+7}/Thesis!{yc(2030)}{R['B']['u']})", "#,##0", ""),
@@ -930,7 +930,7 @@ recs = [
     ("淨債務／EBITDA（2026 年底 vs 2026-09-30 TTM）", "x", f"=Credit!{yc(2026)}{KB['nlev']}", "=ttm_nlev", "Q 頁 TTM（公司 Q2 口徑 1.0x）", "Derived", "—"),
     ("（EBITDA − 資本支出）／利息（2026 年 vs Moody's 升評門檻）", "x", f"=Credit!{yc(2026)}{KB['cov']}", "=moody_cov", "Moody's 2025-10-02", "Interested-party", "2025-06 時為約 2.8x"),
     ("（出售利得＋關係人其他營收）÷ 調整後 EBITDA（TTM vs Gotham 主張）", "%", "=ttm_gosrp", 0.75, "Gotham City Research（2026-01-28，經 Hedge Fund Alpha 報導）", "Interested-party", "放空方；本模型以公司揭露數字推得，口徑可能不同"),
-    ("加權目標價 vs 分析師平均", "US$", "=v_tp_w", "=an_tgt", "TIKR（2026-10-13）", "Interested-party", "—"),
+    ("加權目標價 vs 分析師平均", "US$", "=v_tp_w", "=an_tgt", "MarketBeat（2026-12-14，24 位平均）", "Interested-party", "—"),
     ("市場隱含 EV ÷ TTM 調整後 EBITDA vs 同業中位數", "x", f"=Val!C{VR['mkt_mult']}", f"=Val!C{VR['peer']}", "stockanalysis.com（LAD、AN，近四季）", "Verified", "—"),
 ]
 rr_ = 4; RCR = {}
@@ -941,12 +941,12 @@ for i, (lab, u, m, e, src, tag, note) in enumerate(recs):
     fmt = {"US$M": "#,##0", "輛": "#,##0", "x": "0.00", "%": "0.0%", "US$": "0.00"}[u]
     for cc in (3, 4, 5): RC.cell(rr_, cc).number_format = fmt
     RCR[i] = rr_; rr_ += 1
-RC.cell(rr_ + 1, 1, "未找到：2026 年 Moody's／S&P 評等動作；2031 年票據贖回價格表；ADESA 全面改建成本；TRA 償付時程；非 Prime 貸款的終身損失預期（144A 發行未公開）")
+RC.cell(rr_ + 1, 1, "未找到：2026 年 Moody's 評等動作（S&P 2026-12-04 升 BB 已納入）；2031 年票據贖回價格表；ADESA 全面改建成本；TRA 償付時程；非 Prime 貸款的終身損失預期（144A 發行未公開）")
 ROWMAP["Recon"] = RCR
 RC.column_dimensions["A"].width = 60
 
 # =====================================================================================
-# Sens — 敏感度（建置時完整重算；scripts/sens.py 產生 data/sens_v032.json）
+# Sens — 敏感度（建置時完整重算；scripts/sens.py 產生 data/sens_v040.json）
 # =====================================================================================
 SE = wb.create_sheet("Sens")
 SE["A1"] = "Sens — 一次動一個輸入（低／高），完整重算整本模型；輸出：加權目標價、情境 B 2027 年債務／EBITDA、情境 C 收支關卡（FY2027–FY2031 合計）"
@@ -975,7 +975,7 @@ ROWMAP["Sens"] = {"first": 4, "last": 3 + len(SENS_KEYS)}
 # Sources
 # =====================================================================================
 SO = wb.create_sheet("Sources")
-SO["A1"] = "Sources — 出處（擷取日 2026-10-27／28）"
+SO["A1"] = "Sources — 出處（擷取日 2026-10-27／28；v0.4.0 換價與利率 2026-12-18）"
 hdr(SO, 3, ["序", "出處", "內容", "標記"])
 srcs = [
     ("SEC EDGAR：Carvana 8-K 附件 99.1 股東信 Q4 2024–Q2 2026（CIK 1690820）", "季度營收線、毛利、台數、調整後 EBITDA 對帳、流動性", "Interested-party"),
@@ -988,7 +988,10 @@ srcs = [
     ("stockanalysis.com：CVNA、LAD、AN、KMX 統計頁（2026-10-23～27）", "現價、Beta、EV/EBITDA", "Verified"),
     ("sofrrate.com 2026-10 SOFR 每日表", "SOFR 3.93%（2026-10-26）", "Verified"),
     ("Yahoo Finance／Zacks（2026-10-23）Q3 2026 共識", "台數 210,299、營收 7.67B、EPS 0.47、各 GPU", "Interested-party"),
-    ("TIKR（2026-10-13）", "2026 年 EBITDA 共識約 2.95B、目標價平均約 82", "Interested-party"),
+    ("TIKR（2026-10-13）", "2026 年 EBITDA 共識約 2.95B", "Interested-party"),
+    ("heygotrade CVNA 報價頁（2026-12-17）；GuruFocus（2026-12-11）；MarketBeat 經 Defense World（2026-12-14）", "v0.4.0 現價 77.37、分析師平均目標價 82.21（24 位）", "Verified／Interested-party"),
+    ("sofrrate.com 2026-12 SOFR 每日表；Advisor Perspectives Treasury Yields Snapshot（2026-12-11）", "v0.4.0 SOFR 4.18%（2026-12-16）、10 年期公債 4.88%", "Verified"),
+    ("Investing.com：S&P 升 Carvana 至 BB、展望穩定（2026-12-04）", "v0.4.0 S&P 升評門檻：債務／EBITDA 趨近 1.5x、FOCF／債務 > 25%；3x 以上有降評壓力", "Interested-party"),
     ("Investing.com：Moody's 升 B2（2025-10-02）、S&P 升 B（2025-03）", "評等門檻與槓桿指標", "Interested-party"),
     ("Hedge Fund Alpha（2026-01-28）、24/7 Wall St.（2026-01-29）、Yahoo Finance（2026-02-12）", "Gotham City Research 放空報告主張與公司回應", "Interested-party"),
     ("Cox Automotive Q3 2026 Manheim 指數新聞稿", "2026-09 指數 205.9、年減 0.6%", "Verified"),
@@ -1016,12 +1019,14 @@ RM["A9"] = (f'="⑤ 估值：加權目標價 "&TEXT(v_tp_w,"0.0")&" 美元，相
 RM["A11"] = "工作表：README → In（輸入）→ Q（事實總帳）→ Thesis（命題：台數 × 單位經濟）→ PL（營收線 → 損益）→ CF（收支模組、債務表）→ Credit（信用風險七節）→ Val（DCF＋倍數）→ Recon（對帳）→ Sens（敏感度）→ Sources"
 RM["A12"] = "會計年度＝曆年；金額百萬美元；每台金額美元。FY2026E＝前三季實績＋第四季模型（v0.2 起）；公司自 Q4 2026 起不再提供季度與年度指引，2027 年起改以 GAAP 指標（中期目標：300 萬台、營業利益率 12.5%，2030–2035）"
 RM["A15"] = "v0.1 → v0.2（2026-10-29）：納入 Q3 2026 實績（台數 217,385，高於共識 3.4%；零售 GPU 3,556 高於共識、批發 GPU 708 低於共識、其他 GPU 2,733 持平；SG&A 805 偏高）；2026 年改為前三季實績＋Q4 模型；債務表改為實際（定期貸款 B 1,660 以利率交換固定 4.055% 至 2028-07、2030 年票據已以溢價 50 贖回、車隊融資 142）；SG&A 變動成本 2,700 → 2,900；出售貸款存續期間 1.8 → 2.0（貸款池模擬）；現價改為 2026-10-28 盤後 63.99（v0.2.1，Andy 指定）；TTM 改為 Q4 2025–Q3 2026。v0.3（2026-10-29，Andy 選項 ③）：對 Q3 利多與利空對稱處理——SG&A 變動成本 2,900 → 2,800、情境 B 零售 GPU 2027 年 3,350 → 3,450、長期 3,300 → 3,350。v0.3.1：情境 C 存貨天數改為兩年路徑（2027 年 70、2028 年 65、2029 年起 60；原為 2027 年 75、2028 年即回 60）"
+RM["A18"] = "v0.3.2 → v0.4.0（2026-12-18）：搬家（輸入改存 data/inputs/in.csv、事實總帳改存 data/facts/*.csv、公式由程式計算；PR #7 逐格驗收數值不變）後換市場資料：現價 63.99（10-28 盤後）→ 77.37（12-17 收盤）；SOFR 3.93% → 4.18%；10 年期公債 5.00% → 4.88%；分析師平均目標價 82 → 82.21；S&P 2026-12-04 升 BB，升評門檻改為債務／EBITDA 1.5x、FOCF／債務 25%。營運假設與實績不變（下一份實績為 2027 年 2 月的 Q4 2026 財報）"
+RM["A18"].alignment = Alignment(wrap_text=True, vertical="top")
 RM["A13"] = "營收分部層：Carvana 只有一個應報導部門（10-Q 附註 2）；營收列採公司固定揭露的三條營收線（零售、批發、其他），其他營收下拆「貸款出售利得」與「非貸款」兩個命題子列，PL 頁核對列為 0"
 RM["A14"] = "與專案既有模型的關係：比照 company-models 的 Oracle v0.4（命題＋分部架構、五級評等、DCF 50%＋倍數 50%、rf 5.00%）與 CoreWeave 收支模型「Backlog 不是現金」的收支精神；本模型不讀 Tokenomics（Carvana 與算力無關）"
 RM["A16"] = "已知限制"
 RM["A17"] = ("1. 非 Prime（144A）證券化的靜態池損失未公開，非 Prime 淨沖銷率以「全部 − Prime」推得。2. 利息以期初餘額計，忽略年內再融資時點（再融資年度另以月數拆）。"
              "3. TRA 以平均攤付處理，未隨課稅所得與未來交換變動。4. 產能建置成本、維護資本支出、利得率對損失與利差的傳導係數皆為 Assumed。"
-             "5. 估值折現基準點為 2026 年底，未計 2026 年第四季現金流。6. 關係人與放空報告主張無法以公開資料驗證，只列對照。7. 2026 年評等動作未找到，門檻沿用 2025 年公開說法。")
+             "5. 估值折現基準點為 2026 年底，未計 2026 年第四季現金流。6. 關係人與放空報告主張無法以公開資料驗證，只列對照。7. Moody's 2026 年評等動作未找到，門檻沿用 2025 年公開說法；S&P 門檻改用 2026-12-04 升 BB 時的說法。8. v0.4.0 只換市場資料（現價、SOFR、10 年期公債、分析師目標價、S&P 門檻）；同業 EV/EBITDA、Beta、共識 EBITDA 仍為 10 月下旬資料。")
 for c in ("A5", "A6", "A7", "A8", "A9", "A17", "A2", "A3"):
     RM[c].alignment = Alignment(wrap_text=True, vertical="top")
 RM.column_dimensions["A"].width = 160
