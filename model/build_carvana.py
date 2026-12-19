@@ -56,10 +56,10 @@ def load_facts(d):
 
 
 F = load_facts(os.path.join(HERE, "data", "facts"))
-SENS_F = os.path.join(HERE, "data", "sens_v040.json")
+SENS_F = os.path.join(HERE, "data", "sens_v041.json")
 SENS = json.load(open(SENS_F, encoding="utf-8")) if (os.path.exists(SENS_F) and not OVR) else None
-VERSION = "0.4.0"
-BUILD_DATE = "2026-12-18"
+VERSION = "0.4.1"
+BUILD_DATE = "2026-12-19"
 
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
 KEY = PatternFill("solid", fgColor="FFF2CC"); GREY = Font(color="808080"); RED = Font(color="C00000", bold=True)
@@ -210,7 +210,8 @@ inp("finls", "融資租賃負債", "US$M", None, 118, None, "Interested-party", 
 inp("finls_r", "融資租賃折現率", "%", None, 0.064, None, "Interested-party", Q10 + "：加權平均折現率 6.4%", "—")
 inp("fp_ratio", "存貨融資（Ally floor plan）÷ 存貨", "%", None, "=71/3456", None, "Derived", Q103 + "：floor plan 71 ÷ 存貨 3,456", "額度 1.5B 至 2027-04-30")
 inp("fp_r", "存貨融資利率", "%", None, 0.0444, None, "Interested-party", Q10 + " 附註 9：Q2 2026 有效利率 4.44%", "—")
-inp("cash_y", "現金利息收益率", "%", 0.03, 0.035, 0.04, "Assumed", "SOFR 3.93% 減貨幣基金費用（判斷）", "利息費用為淨額口徑")
+inp("cash_sp", "現金收益率低於 SOFR 的差距", "%", 0.002, 0.0043, 0.008, "Assumed", "v0.3.2 的判斷：SOFR 3.93% − 收益率 3.50%（貨幣基金費用與期限差）", "—")
+inp("cash_y", "現金利息收益率", "%", None, "=sofr-cash_sp", None, "Derived", "SOFR 減差距；跟著 SOFR 連動", "利息費用為淨額口徑")
 inp("int_lq", "Q3 2026 利息費用（淨）", "US$M", None, 98, None, "Interested-party", PR3, "Q3 含 2030 年票據 1.5 個月（9%）；校準時已扣除此部分")
 inp("refi_save", "定期貸款 B 每年利息節省（公司說法）", "US$M", None, 45, None, "Interested-party", "Carvana 新聞稿 2026-08-12", "僅供對照")
 inp("redeem_cost", "2030 年票據贖回溢價（2026 年已付）", "US$M", None, 50, None, "Interested-party", Q103 + " 附註 9：以 1,711 贖回本金 1,660（溢價 50、利息 1）；清償損失 53", "v0.1 假設 50")
@@ -235,7 +236,10 @@ inp("dur", "出售貸款的價格存續期間", "年", 1.8, 2.0, 2.2, "Derived",
 sec("J. 估值")
 inp("rf", "無風險利率（美國 10 年期公債，2026-10-26）", "%", None, 0.05, None, "Verified", "沿用 company-models 的 Oracle v0.4、Amazon v0.3 同一輸入（美國財政部 2026-10-26：5.00%）", "跨模型一致")
 inp("beta_raw", "原始 Beta（5 年）", "x", None, 3.55, None, "Interested-party", "stockanalysis.com 統計頁（2026-10-27 擷取）", "含 2022 年股價崩跌期")
-inp("beta", "Beta（Blume 調整：0.67 × 原始＋0.33）", "x", 1.8, "=0.67*beta_raw+0.33", 3.0, "Derived", "比照 Oracle v0.4 修正一的方法", "低值 1.8 為判斷（成長型汽車零售）")
+inp("beta_ind", "產業無槓桿 β（汽車零售，現金校正）", "x", 0.44, 0.71, 1.31, "Analogy", "Damodaran Betas by Sector（2026-01 資料）Retail (Automotive)：34 家，槓桿 β 0.94、D/E 45.36%、稅率 10.77%、無槓桿 0.70、現金校正 0.71", "低值 0.44：自算經銷商中位數；高值 1.31：Damodaran Auto & Truck 現金校正")
+inp("beta_u", "無槓桿 β（Blume 調整：0.67 × 產業＋0.33）", "x", None, "=0.67*beta_ind+0.33", None, "Derived", "比照 company-models NVIDIA 的產業 β 做法", "—")
+inp("beta_de", "Carvana 債務 ÷ 股權市值（加槓桿用）", "x", None, "=lq_debt_bs/(px*sh_fx)", None, "Derived", "債務含融資租賃（2026-09-30）；股權＝現價 × 完全轉換股數", "—")
+inp("beta", "Beta（產業無槓桿 β 依 Carvana 槓桿加回）", "x", None, "=beta_u*(1+(1-t_val)*beta_de)", None, "Derived", "Hamada：β_u ×（1＋（1−稅率）× D/E）", "v0.4.0 以前：原始 β 的 Blume 調整（2.71）")
 inp("erp", "股權風險溢酬", "%", None, 0.05, None, "Assumed", "沿用 company-models 慣例", "—")
 inp("kd", "稅前債務成本", "%", None, "=(tlb*(sofr+tlb_sp)+ssn_31*ssn_r+uns*uns_r+re_fin*re_r)/(tlb+ssn_31+uns+re_fin)", None, "Derived", "主要長期債務加權（2026-08 再融資後）", "—")
 inp("t_val", "估值用稅率（利息稅盾）", "%", None, 0.21, None, "Assumed", "美國聯邦稅率", "—")
@@ -825,7 +829,7 @@ V = wb.create_sheet("Val")
 V["A1"] = "Val — 估值。DCF：FY2027–FY2035 無槓桿自由現金流＋永續價值（以 2026 年底為基準點折現）；倍數法：2027 年調整後 EBITDA × 同業中位數 × 成長溢價。股權＝EV − 淨債務（2026-09-30）− TRA 負債"
 hdr(V, 3, ["項目", "單位", "值", "", "說明"])
 VR = {}
-vrows = [("ke", "股權成本 ke（CAPM：rf＋β × ERP）", "%", "=rf+beta*erp", "0.00%", "β 為 Blume 調整"),
+vrows = [("ke", "股權成本 ke（CAPM：rf＋β × ERP）", "%", "=rf+beta*erp", "0.00%", "β＝產業無槓桿 β（Blume）依 Carvana 槓桿加回"),
          ("E", "股權市值（現價 × 完全轉換股數）", "US$M", "=px*sh_fx", "#,##0", ""),
          ("D", "債務（2026-09-30，含融資租賃）", "US$M", "=lq_debt_bs", "#,##0", ""),
          ("wacc", "WACC", "%", "=C5*C6/(C6+C7)+kd*(1-t_val)*C7/(C6+C7)", "0.00%", "市值權重"),
@@ -946,13 +950,13 @@ ROWMAP["Recon"] = RCR
 RC.column_dimensions["A"].width = 60
 
 # =====================================================================================
-# Sens — 敏感度（建置時完整重算；scripts/sens.py 產生 data/sens_v040.json）
+# Sens — 敏感度（建置時完整重算；scripts/sens.py 產生 data/sens_v041.json）
 # =====================================================================================
 SE = wb.create_sheet("Sens")
 SE["A1"] = "Sens — 一次動一個輸入（低／高），完整重算整本模型；輸出：加權目標價、情境 B 2027 年債務／EBITDA、情境 C 收支關卡（FY2027–FY2031 合計）"
 hdr(SE, 3, ["輸入", "鍵", "低值", "高值", "基準：加權目標價", "低值：目標價變化", "高值：目標價變化", "低值：B 2027 債務／EBITDA", "高值：B 2027 債務／EBITDA", "低值：C 收支關卡", "高值：C 收支關卡"])
 SENS_KEYS = ["q4_seq", "g27_B", "g28_B", "g30_B", "g35_B", "gpr27_B", "gprLT_B", "gos27_B", "gosLT_B", "sga_fix", "sga_var", "eff_B", "capcost", "util",
-             "dcnl_C", "dspr_C", "dur", "etr_30", "ctr", "tra_yrs", "beta", "g_tv", "prem", "inv_d", "refi_sp", "gprLT_C", "gosLT_C", "asp_g"]
+             "dcnl_C", "dspr_C", "dur", "etr_30", "ctr", "tra_yrs", "beta_ind", "g_tv", "prem", "inv_d", "refi_sp", "gprLT_C", "gosLT_C", "asp_g"]
 for i, k in enumerate(SENS_KEYS):
     r_ = 4 + i
     lab = next((it[1] for it in rows if it[0] == k), k)
@@ -975,7 +979,7 @@ ROWMAP["Sens"] = {"first": 4, "last": 3 + len(SENS_KEYS)}
 # Sources
 # =====================================================================================
 SO = wb.create_sheet("Sources")
-SO["A1"] = "Sources — 出處（擷取日 2026-10-27／28；v0.4.0 換價與利率 2026-12-18）"
+SO["A1"] = "Sources — 出處（擷取日 2026-10-27／28；v0.4.0 換價與利率 2026-12-18；v0.4.1 β 與同業 2026-12-19）"
 hdr(SO, 3, ["序", "出處", "內容", "標記"])
 srcs = [
     ("SEC EDGAR：Carvana 8-K 附件 99.1 股東信 Q4 2024–Q2 2026（CIK 1690820）", "季度營收線、毛利、台數、調整後 EBITDA 對帳、流動性", "Interested-party"),
@@ -992,6 +996,8 @@ srcs = [
     ("heygotrade CVNA 報價頁（2026-12-17）；GuruFocus（2026-12-11）；MarketBeat 經 Defense World（2026-12-14）", "v0.4.0 現價 77.37、分析師平均目標價 82.21（24 位）", "Verified／Interested-party"),
     ("sofrrate.com 2026-12 SOFR 每日表；Advisor Perspectives Treasury Yields Snapshot（2026-12-11）", "v0.4.0 SOFR 4.18%（2026-12-16）、10 年期公債 4.88%", "Verified"),
     ("Investing.com：S&P 升 Carvana 至 BB、展望穩定（2026-12-04）", "v0.4.0 S&P 升評門檻：債務／EBITDA 趨近 1.5x、FOCF／債務 > 25%；3x 以上有降評壓力", "Interested-party"),
+    ("Damodaran Online：Betas by Sector (US)，2026-01 資料", "v0.4.1 產業無槓桿 β：Retail (Automotive) 0.71（現金校正）、Auto & Truck 1.31", "Analogy"),
+    ("GuruFocus LAD（2026-12-18）、AN（2026-12-11）、SAH（2026-12-17）、KMX（2026-12-18）摘要頁", "v0.4.1 同業 EV/EBITDA、β、企業價值與市值（自算經銷商無槓桿 β）", "Verified"),
     ("Investing.com：Moody's 升 B2（2025-10-02）、S&P 升 B（2025-03）", "評等門檻與槓桿指標", "Interested-party"),
     ("Hedge Fund Alpha（2026-01-28）、24/7 Wall St.（2026-01-29）、Yahoo Finance（2026-02-12）", "Gotham City Research 放空報告主張與公司回應", "Interested-party"),
     ("Cox Automotive Q3 2026 Manheim 指數新聞稿", "2026-09 指數 205.9、年減 0.6%", "Verified"),
@@ -1020,13 +1026,15 @@ RM["A11"] = "工作表：README → In（輸入）→ Q（事實總帳）→ The
 RM["A12"] = "會計年度＝曆年；金額百萬美元；每台金額美元。FY2026E＝前三季實績＋第四季模型（v0.2 起）；公司自 Q4 2026 起不再提供季度與年度指引，2027 年起改以 GAAP 指標（中期目標：300 萬台、營業利益率 12.5%，2030–2035）"
 RM["A15"] = "v0.1 → v0.2（2026-10-29）：納入 Q3 2026 實績（台數 217,385，高於共識 3.4%；零售 GPU 3,556 高於共識、批發 GPU 708 低於共識、其他 GPU 2,733 持平；SG&A 805 偏高）；2026 年改為前三季實績＋Q4 模型；債務表改為實際（定期貸款 B 1,660 以利率交換固定 4.055% 至 2028-07、2030 年票據已以溢價 50 贖回、車隊融資 142）；SG&A 變動成本 2,700 → 2,900；出售貸款存續期間 1.8 → 2.0（貸款池模擬）；現價改為 2026-10-28 盤後 63.99（v0.2.1，Andy 指定）；TTM 改為 Q4 2025–Q3 2026。v0.3（2026-10-29，Andy 選項 ③）：對 Q3 利多與利空對稱處理——SG&A 變動成本 2,900 → 2,800、情境 B 零售 GPU 2027 年 3,350 → 3,450、長期 3,300 → 3,350。v0.3.1：情境 C 存貨天數改為兩年路徑（2027 年 70、2028 年 65、2029 年起 60；原為 2027 年 75、2028 年即回 60）"
 RM["A18"] = "v0.3.2 → v0.4.0（2026-12-18）：搬家（輸入改存 data/inputs/in.csv、事實總帳改存 data/facts/*.csv、公式由程式計算；PR #7 逐格驗收數值不變）後換市場資料：現價 63.99（10-28 盤後）→ 77.37（12-17 收盤）；SOFR 3.93% → 4.18%；10 年期公債 5.00% → 4.88%；分析師平均目標價 82 → 82.21；S&P 2026-12-04 升 BB，升評門檻改為債務／EBITDA 1.5x、FOCF／債務 25%。營運假設與實績不變（下一份實績為 2027 年 2 月的 Q4 2026 財報）"
+RM["A19"] = "v0.4.0 → v0.4.1（2026-12-19，Andy 同意三項估值判斷）：① β 由原始 5 年 β 3.55 的 Blume 調整（2.71）改為產業無槓桿 β 0.71（Damodaran Retail (Automotive) 2026-01，現金校正）→ Blume 0.81 → 依 Carvana 債務／股權市值 6.0% 加回 0.84，比照 company-models NVIDIA 的產業 β 做法；② 現金收益率改為 SOFR 減 0.43%（原固定 3.5%，現為 3.75%）；③ 無風險利率維持 4.88%（12-11），不回到 company-models 的 5.00%。同業 EV/EBITDA 改用 GuruFocus 12 月資料：LAD 11.79 → 11.49、AN 10.97 → 10.74。"
+RM["A19"].alignment = Alignment(wrap_text=True, vertical="top")
 RM["A18"].alignment = Alignment(wrap_text=True, vertical="top")
 RM["A13"] = "營收分部層：Carvana 只有一個應報導部門（10-Q 附註 2）；營收列採公司固定揭露的三條營收線（零售、批發、其他），其他營收下拆「貸款出售利得」與「非貸款」兩個命題子列，PL 頁核對列為 0"
 RM["A14"] = "與專案既有模型的關係：比照 company-models 的 Oracle v0.4（命題＋分部架構、五級評等、DCF 50%＋倍數 50%、rf 5.00%）與 CoreWeave 收支模型「Backlog 不是現金」的收支精神；本模型不讀 Tokenomics（Carvana 與算力無關）"
 RM["A16"] = "已知限制"
 RM["A17"] = ("1. 非 Prime（144A）證券化的靜態池損失未公開，非 Prime 淨沖銷率以「全部 − Prime」推得。2. 利息以期初餘額計，忽略年內再融資時點（再融資年度另以月數拆）。"
              "3. TRA 以平均攤付處理，未隨課稅所得與未來交換變動。4. 產能建置成本、維護資本支出、利得率對損失與利差的傳導係數皆為 Assumed。"
-             "5. 估值折現基準點為 2026 年底，未計 2026 年第四季現金流。6. 關係人與放空報告主張無法以公開資料驗證，只列對照。7. Moody's 2026 年評等動作未找到，門檻沿用 2025 年公開說法；S&P 門檻改用 2026-12-04 升 BB 時的說法。8. v0.4.0 只換市場資料（現價、SOFR、10 年期公債、分析師目標價、S&P 門檻）；同業 EV/EBITDA、Beta、共識 EBITDA 仍為 10 月下旬資料。")
+             "5. 估值折現基準點為 2026 年底，未計 2026 年第四季現金流。6. 關係人與放空報告主張無法以公開資料驗證，只列對照。7. Moody's 2026 年評等動作未找到，門檻沿用 2025 年公開說法；S&P 門檻改用 2026-12-04 升 BB 時的說法。8. v0.4.1 起 β 改用產業無槓桿 β（Damodaran 汽車零售 2026-01，Analogy）依 Carvana 槓桿加回；汽車零售經銷商的風險是否足以代表 Carvana（成長、車貸出售、營運槓桿較高）是判斷，區間 0.44–1.31。2026 年 EBITDA 共識仍為 TIKR 2026-10-13 的 2.95B（12 月未找到更新）。")
 for c in ("A5", "A6", "A7", "A8", "A9", "A17", "A2", "A3"):
     RM[c].alignment = Alignment(wrap_text=True, vertical="top")
 RM.column_dimensions["A"].width = 160

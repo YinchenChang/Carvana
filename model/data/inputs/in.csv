@@ -59,7 +59,8 @@ finls,118,US$M,Interested-party,,,Carvana 10-Q Q2 2026（2026-07-29）（XBRL Fi
 finls_r,0.064,%,Interested-party,,,Carvana 10-Q Q2 2026（2026-07-29）：加權平均折現率 6.4%,,融資租賃折現率,—,source
 fp_ratio,=71/3456,%,Derived,,,"Carvana 10-Q Q3 2026（2026-10-28）：floor plan 71 ÷ 存貨 3,456",,存貨融資（Ally floor plan）÷ 存貨,額度 1.5B 至 2027-04-30,source
 fp_r,0.0444,%,Interested-party,,,Carvana 10-Q Q2 2026（2026-07-29） 附註 9：Q2 2026 有效利率 4.44%,,存貨融資利率,—,source
-cash_y,0.035,%,Assumed,0.03,0.04,SOFR 3.93% 減貨幣基金費用（判斷）,,現金利息收益率,利息費用為淨額口徑,
+cash_sp,0.0043,%,Assumed,0.002,0.008,v0.3.2 的判斷：SOFR 3.93% − 收益率 3.50%（貨幣基金費用與期限差）,,現金收益率低於 SOFR 的差距,—,
+cash_y,=sofr-cash_sp,%,Derived,,,SOFR 減差距；跟著 SOFR 連動（v0.4.1 起；Andy 2026-12-19 同意）,,現金利息收益率,利息費用為淨額口徑；v0.4.0 以前為固定 3.5%（Assumed，3.0–4.0%）,
 int_lq,98,US$M,Interested-party,,,Carvana Q3 2026 股東信（8-K 2026-10-28 附件 99.1）,,Q3 2026 利息費用（淨）,Q3 含 2030 年票據 1.5 個月（9%）；校準時已扣除此部分,source
 refi_save,45,US$M,Interested-party,,,Carvana 新聞稿 2026-08-12,,定期貸款 B 每年利息節省（公司說法）,僅供對照,
 redeem_cost,50,US$M,Interested-party,,,"Carvana 10-Q Q3 2026（2026-10-28） 附註 9：以 1,711 贖回本金 1,660（溢價 50、利息 1）；清償損失 53",,2030 年票據贖回溢價（2026 年已付）,v0.1 假設 50,source
@@ -77,14 +78,17 @@ loss_pt,0.9,x,Assumed,0.7,1.0,買方以預期損失扣價；回收已在淨額�
 dspr_C,0.01,pt,Assumed,0.005,0.02,判斷,,情境 C：ABS／整批買方要求利差擴大,—,
 dur,2.0,年,Derived,1.8,2.2,2026-P3 貸款池（APR 10.77%、剩餘 74 個月、發行人定價速度 ABS 1.30%）模擬：WAL 2.25–2.31 年、修正存續期間 1.98–2.02 年；ABS 1.1–1.5% 時 1.84–2.16,,出售貸款的價格存續期間,執行長稱每 1bp 每台約 4–5 美元（Q2 2026 法說）；模型隱含約 4.8,
 rf,0.0488,%,Verified,,,"Advisor Perspectives《Treasury Yields Snapshot: December 11, 2026》：10 年期 4.88%",2026-12-11,無風險利率（美國 10 年期公債，2026-12-11）,第二來源：journalarta 2026-12-14 報導 4.88%。v0.3.2 為 5.00%（2026-10-26，與 company-models 的 Oracle、Amazon 同一輸入；company-models 目前仍用 5.00%）,
-beta_raw,3.55,x,Interested-party,,,stockanalysis.com 統計頁（2026-10-27 擷取）,,原始 Beta（5 年）,含 2022 年股價崩跌期；stockanalysis 未取得 12 月更新頁，沿用 10-27 值。對照：MarketBeat 3.60（2026-12-14）、heygotrade 3.20（2026-12-17），口徑未說明,
-beta,=0.67*beta_raw+0.33,x,Derived,1.8,3.0,比照 Oracle v0.4 修正一的方法,,Beta（Blume 調整：0.67 × 原始＋0.33）,低值 1.8 為判斷（成長型汽車零售）,
+beta_raw,3.55,x,Interested-party,,,stockanalysis.com 統計頁（2026-10-27 擷取）,,原始 Beta（5 年）,v0.4.1 起不進 WACC，只作對照（Andy 2026-12-19 同意改用產業 β）。含 2022 年股價崩跌期；stockanalysis 未取得 12 月更新頁，沿用 10-27 值。對照：MarketBeat 3.60（2026-12-14）、heygotrade 3.20（2026-12-17），口徑未說明,
+beta_ind,0.71,x,Analogy,0.44,1.31,Damodaran Betas by Sector（2026-01 資料）Retail (Automotive)：34 家，槓桿 β 0.94、D/E 45.36%、稅率 10.77%、無槓桿 0.70、現金校正 0.71,2026-01,產業無槓桿 β（汽車零售，現金校正）,低值 0.44：自算經銷商中位數（GuruFocus 2026-12 β 與（EV−市值）÷ 市值，Hamada 21%）：LAD 1.69／2.66→0.55、AN 0.99／1.93→0.39、SAH 1.36／2.66→0.44；分母含存貨融資，偏低。高值 1.31：Damodaran Auto & Truck 現金校正（車廠，含高成長電動車）。差異：Carvana 成長、車貸出售與營運槓桿都高於經銷商,
+beta_u,=0.67*beta_ind+0.33,x,Derived,,,比照 company-models NVIDIA 的產業 β 做法（同業無槓桿 β 中位數＋Blume）,,無槓桿 β（Blume 調整：0.67 × 產業＋0.33）,—,
+beta_de,=lq_debt_bs/(px*sh_fx),x,Derived,,,債務含融資租賃（2026-09-30）；股權＝現價 × 完全轉換股數,,Carvana 債務 ÷ 股權市值（加槓桿用）,—,
+beta,=beta_u*(1+(1-t_val)*beta_de),x,Derived,,,Hamada：β_u ×（1＋（1−稅率）× D/E）,,Beta（產業無槓桿 β 依 Carvana 槓桿加回）,v0.4.0 以前：原始 β 3.55 的 Blume 調整 2.71（Andy 2026-12-19 同意改法）,
 erp,0.05,%,Assumed,,,沿用 company-models 慣例,,股權風險溢酬,—,
 kd,=(tlb*(sofr+tlb_sp)+ssn_31*ssn_r+uns*uns_r+re_fin*re_r)/(tlb+ssn_31+uns+re_fin),%,Derived,,,主要長期債務加權（2026-08 再融資後）,,稅前債務成本,—,
 t_val,0.21,%,Assumed,,,美國聯邦稅率,,估值用稅率（利息稅盾）,—,
 g_tv,0.03,%,Assumed,0.02,0.04,—,,永續成長率,—,
-peer_lad,11.79,x,Verified,,,stockanalysis.com（2026-10-25 擷取，近四季）,,同業 EV/EBITDA：Lithia（LAD）,未更新：stockanalysis 只取得 2026-10-25 的頁面,
-peer_an,10.97,x,Verified,,,stockanalysis.com（2026-10-23 擷取，近四季）,,同業 EV/EBITDA：AutoNation（AN）,CarMax 22.51x 不採用：其 EV 含自營車貸（CAF）無追索權債務，口徑不同；未更新：只取得 2026-10-23 的頁面,
+peer_lad,11.49,x,Verified,,,GuruFocus LAD 摘要頁（2026-12-18 收盤，近四季）,2026-12-18,同業 EV/EBITDA：Lithia（LAD）,v0.4.0 為 11.79（stockanalysis 2026-10-25）；來源換成 GuruFocus，口徑同為近四季,
+peer_an,10.74,x,Verified,,,GuruFocus AN 摘要頁（2026-12-11 收盤，近四季；預估 11.25）,2026-12-11,同業 EV/EBITDA：AutoNation（AN）,CarMax 不採用：其 EV 含自營車貸（CAF）無追索權債務，口徑不同（GuruFocus 12-18 為 21.96x）；v0.4.0 為 10.97（stockanalysis 2026-10-23）,
 prem,1.5,x,Assumed,1.0,2.0,Carvana 台數成長約為同業數倍（判斷）；市場現值 EV／近四季調整後 EBITDA 約 25x,,成長溢價倍數（相對同業中位數）,Analogy＋Assumed,
 w_dcf,0.5,%,Assumed,,,沿用個股模型原則第 4 條預設,,DCF 權重（其餘為倍數法）,—,
 p_A,0.25,%,Assumed,,,沿用 company-models 慣例 25／50／25,,情境 A 機率,—,
