@@ -17,35 +17,35 @@
   "page": "Carvana",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 35.5744970354416,
+  "value": 60.5208424226228,
   "source": "Val!C85"
  },
  {
   "page": "Carvana",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.540202959345462,
+  "value": -0.217773782827675,
   "source": "Val!C87"
  },
  {
   "page": "Carvana",
   "fig": "橫幅",
   "label": "投資建議",
-  "value": "強力放空",
+  "value": "中立",
   "source": "Val!C94"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "加權每股價值：DCF",
-  "value": 23.4153927397752,
+  "value": 74.5086645320306,
   "source": "Val!C88"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "加權每股價值：倍數法",
-  "value": 47.733601331108,
+  "value": 46.533020313215,
   "source": "Val!C89"
  },
  {
@@ -59,28 +59,28 @@
   "page": "Carvana",
   "fig": "估值",
   "label": "WACC",
-  "value": 0.177331288198605,
+  "value": 0.0893731227439434,
   "source": "Val!C8"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "股權成本",
-  "value": 0.184225,
+  "value": 0.0909931368787716,
   "source": "Val!C5"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "同業 EV/EBITDA 中位數",
-  "value": 11.38,
+  "value": 11.115,
   "source": "Val!C11"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "適用倍數",
-  "value": 17.07,
+  "value": 16.6725,
   "source": "Val!C12"
  },
  {
@@ -115,7 +115,7 @@
   "page": "Carvana",
   "fig": "估值",
   "label": "機率加權市場隱含報酬率",
-  "value": 0.10190324552828,
+  "value": 0.0995247507545775,
   "source": "Val!C82"
  },
  {
@@ -123,28 +123,28 @@
   "fig": "估值",
   "label": "DCF 權重",
   "value": 0.5,
-  "source": "In!E133"
+  "source": "In!E137"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "情境 A 機率",
   "value": 0.25,
-  "source": "In!E134"
+  "source": "In!E138"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "情境 B 機率",
   "value": 0.5,
-  "source": "In!E135"
+  "source": "In!E139"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "情境 C 機率",
   "value": 0.25,
-  "source": "In!E136"
+  "source": "In!E140"
  },
  {
   "page": "Carvana",
@@ -158,238 +158,280 @@
   "fig": "估值",
   "label": "永續成長率",
   "value": 0.03,
-  "source": "In!E129"
+  "source": "In!E133"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "成長溢價倍數",
   "value": 1.5,
-  "source": "In!E132"
+  "source": "In!E136"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "無風險利率",
   "value": 0.0488,
-  "source": "In!E123"
+  "source": "In!E124"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "股權風險溢酬",
   "value": 0.05,
-  "source": "In!E126"
+  "source": "In!E130"
  },
  {
   "page": "Carvana",
   "fig": "估值",
-  "label": "Beta（Blume 調整）",
-  "value": 2.7085,
+  "label": "Beta（產業 β 依 Carvana 槓桿加回）",
+  "value": 0.843862737575432,
+  "source": "In!E129"
+ },
+ {
+  "page": "Carvana",
+  "fig": "估值",
+  "label": "原始 Beta（只對照）",
+  "value": 3.55,
   "source": "In!E125"
  },
  {
   "page": "Carvana",
   "fig": "估值",
-  "label": "原始 Beta",
-  "value": 3.55,
-  "source": "In!E124"
+  "label": "產業無槓桿 β",
+  "value": 0.71,
+  "source": "In!E126"
+ },
+ {
+  "page": "Carvana",
+  "fig": "估值",
+  "label": "無槓桿 β（Blume）",
+  "value": 0.8057,
+  "source": "In!E127"
+ },
+ {
+  "page": "Carvana",
+  "fig": "估值",
+  "label": "債務 ÷ 股權市值",
+  "value": 0.0599568856320113,
+  "source": "In!E128"
+ },
+ {
+  "page": "Carvana",
+  "fig": "估值",
+  "label": "估值用稅率",
+  "value": 0.21,
+  "source": "In!E132"
+ },
+ {
+  "page": "Carvana",
+  "fig": "估值",
+  "label": "股權市值",
+  "value": 87195.99,
+  "source": "Val!C6"
+ },
+ {
+  "page": "Carvana",
+  "fig": "估值",
+  "label": "債務",
+  "value": 5228.0,
+  "source": "Val!C7"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "稅前債務成本",
   "value": 0.0789284450342845,
-  "source": "In!E127"
+  "source": "In!E131"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "樂觀（A） ps_dcf",
-  "value": 39.0853206420276,
+  "value": 122.633690546856,
   "source": "Val!C30"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "樂觀（A） ps_mult",
-  "value": 64.5773144516523,
+  "value": 62.9845028558205,
   "source": "Val!C31"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "樂觀（A） tp",
-  "value": 51.8313175468399,
+  "value": 92.8090967013384,
   "source": "Val!C32"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "樂觀（A） ev",
-  "value": 48358.1563635651,
+  "value": 142517.169246307,
   "source": "Val!C27"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "樂觀（A） tv",
-  "value": 19931.685404005,
+  "value": 99482.6593033245,
   "source": "Val!C26"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "樂觀（A） tvsh",
-  "value": 0.412168016790283,
+  "value": 0.698039820952325,
   "source": "Val!C28"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "樂觀（A） tvm",
-  "value": 5.37708549591044,
+  "value": 13.3429554696503,
   "source": "Val!C29"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "樂觀（A） irr",
-  "value": 0.177655129723237,
+  "value": 0.175204977676829,
   "source": "Val!C34"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "基準（B） ps_dcf",
-  "value": 23.5670011663701,
+  "value": 74.042311119624,
   "source": "Val!C49"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "基準（B） ps_mult",
-  "value": 54.6726905651198,
+  "value": 53.3105226713909,
   "source": "Val!C50"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "基準（B） tp",
-  "value": 39.119845865745,
+  "value": 63.6764168955075,
   "source": "Val!C51"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "基準（B） ev",
-  "value": 30869.0103144992,
+  "value": 87754.6846318163,
   "source": "Val!C46"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "基準（B） tv",
-  "value": 12017.3785162774,
+  "value": 59980.9172391257,
   "source": "Val!C45"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "基準（B） tvsh",
-  "value": 0.389302358379557,
+  "value": 0.683506726629829,
   "source": "Val!C47"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "基準（B） tvm",
-  "value": 4.94524634988227,
+  "value": 12.2713692916199,
   "source": "Val!C48"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "基準（B） irr",
-  "value": 0.116227019035322,
+  "value": 0.113811314085108,
   "source": "Val!C53"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "信用壓力（C） ps_dcf",
-  "value": 7.44224798433313,
+  "value": 27.3163453420181,
   "source": "Val!C68"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "信用壓力（C） ps_mult",
-  "value": 17.01170974254,
+  "value": 16.5265330542578,
   "source": "Val!C69"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "信用壓力（C） tp",
-  "value": 12.2269788634366,
+  "value": 21.921439198138,
   "source": "Val!C70"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "信用壓力（C） ev",
-  "value": 12696.4134783434,
+  "value": 35094.5212004544,
   "source": "Val!C65"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "信用壓力（C） tv",
-  "value": 4671.89838895286,
+  "value": 23318.2927739045,
   "source": "Val!C64"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "信用壓力（C） tvsh",
-  "value": 0.367969930793592,
+  "value": 0.664442539070816,
   "source": "Val!C66"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "信用壓力（C） tvm",
-  "value": 4.89140083725212,
+  "value": 12.1377544778307,
   "source": "Val!C67"
  },
  {
   "page": "Carvana",
   "fig": "估值",
   "label": "信用壓力（C） irr",
-  "value": -0.00249618568076056,
+  "value": -0.00472860282873563,
   "source": "Val!C72"
  },
  {
   "page": "Carvana",
   "fig": "資料狀態",
   "label": "模型標題",
-  "value": "Carvana（CVNA）個股模型 v0.4.0（2026-12-18）— 命題＋營收線＋收支平衡＋信用風險",
+  "value": "Carvana（CVNA）個股模型 v0.4.1（2026-12-19）— 命題＋營收線＋收支平衡＋信用風險",
   "source": "README!A1"
  },
  {
   "page": "Carvana",
   "fig": "橫幅",
-  "label": "評等升一級（放空）所需目標價：現價 × 0.5",
-  "value": 38.685,
-  "source": "本頁計算：Val!C86 × 0.5"
+  "label": "評等降到放空的目標價門檻：現價 × 0.75",
+  "value": 58.0275,
+  "source": "本頁計算：Val!C86 × 0.75"
  },
  {
   "page": "Carvana",
   "fig": "橫幅",
-  "label": "評等到中立所需目標價：現價 × 0.75",
-  "value": 58.0275,
-  "source": "本頁計算：Val!C86 × 0.75"
+  "label": "評等升到買進的目標價門檻：現價 × 1.25",
+  "value": 96.7125,
+  "source": "本頁計算：Val!C86 × 1.25"
  },
  {
   "page": "Carvana",
@@ -611,16 +653,44 @@
  {
   "page": "Carvana",
   "fig": "反向DCF",
-  "label": "評等到中立所需 WACC（倍數法不變）",
-  "value": 0.09390114281641859,
+  "label": "評等降到放空的 WACC（倍數法不變）",
+  "value": 0.09296828950845193,
   "source": "本頁計算：反解 w_dcf × DCF(WACC)＋（1 − w_dcf）× 倍數法＝現價 × 0.75"
  },
  {
   "page": "Carvana",
   "fig": "反向DCF",
-  "label": "評等升到放空所需 WACC（倍數法不變）",
-  "value": 0.15414677597376675,
-  "source": "本頁計算：反解 … ＝現價 × 0.5"
+  "label": "評等升到買進需要的 WACC（倍數法不變）",
+  "value": 0.0626032448272334,
+  "source": "本頁計算：反解 … ＝現價 × 1.25"
+ },
+ {
+  "page": "Carvana",
+  "fig": "反向DCF",
+  "label": "評等降到放空的產業無槓桿 β",
+  "value": 0.818608542880756,
+  "source": "本頁計算：由上列 WACC 反推：ke＝（WACC ×（E＋D）− kd ×（1−t）× D）÷ E；β＝（ke − rf）÷ ERP；÷（1＋（1−t）× D/E）；再反 Blume"
+ },
+ {
+  "page": "Carvana",
+  "fig": "反向DCF",
+  "label": "v0.4.0 做法的 β（0.67 × 原始＋0.33）",
+  "value": 2.7085,
+  "source": "本頁計算：0.67 × In!E125＋0.33"
+ },
+ {
+  "page": "Carvana",
+  "fig": "反向DCF",
+  "label": "v0.4.0 做法的 WACC",
+  "value": 0.1773312881986051,
+  "source": "本頁計算：（ke × E＋kd ×（1−t）× D）÷（E＋D），ke＝rf＋β × ERP"
+ },
+ {
+  "page": "Carvana",
+  "fig": "反向DCF",
+  "label": "v0.4.0 做法的加權目標價",
+  "value": 34.974206526495124,
+  "source": "本頁計算：w_dcf × DCF（上列 WACC）＋（1 − w_dcf）× 倍數法"
  },
  {
   "page": "Carvana",
@@ -633,273 +703,273 @@
   "page": "Carvana",
   "fig": "反向DCF",
   "label": "現價隱含成長溢價（相對同業中位數）",
-  "value": 2.3622413111787353,
+  "value": 2.418561054540172,
   "source": "本頁計算：上列 ÷ Val!C11"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "q4_seq 低值目標價變化",
-  "value": -0.005935035048879489,
+  "value": -0.004875332180083847,
   "source": "Sens!F4"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "q4_seq 高值目標價變化",
-  "value": 0.00890242832029875,
+  "value": 0.007312745823339073,
   "source": "Sens!G4"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g27_B 低值目標價變化",
-  "value": -0.04043444716959277,
+  "value": -0.03722093721654562,
   "source": "Sens!F5"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g27_B 高值目標價變化",
-  "value": 0.0404204461461517,
+  "value": 0.03721896489281695,
   "source": "Sens!G5"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g28_B 低值目標價變化",
-  "value": -0.01587166738804169,
+  "value": -0.03043191801224576,
   "source": "Sens!F6"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g28_B 高值目標價變化",
-  "value": 0.01653661565784104,
+  "value": 0.0317997939979815,
   "source": "Sens!G6"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g30_B 低值目標價變化",
-  "value": -0.01789087743693818,
+  "value": -0.0404925101492184,
   "source": "Sens!F7"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g30_B 高值目標價變化",
-  "value": 0.01999393858335874,
+  "value": 0.04563401527378175,
   "source": "Sens!G7"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g35_B 低值目標價變化",
-  "value": -0.004055054225072796,
+  "value": -0.01060397341151531,
   "source": "Sens!F8"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g35_B 高值目標價變化",
-  "value": 0.004074974545263954,
+  "value": 0.01067892670034309,
   "source": "Sens!G8"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gpr27_B 低值目標價變化",
-  "value": -0.03606642128253423,
+  "value": -0.02099080524288477,
   "source": "Sens!F9"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gpr27_B 高值目標價變化",
-  "value": 0.03606642128253679,
+  "value": 0.02099080524288666,
   "source": "Sens!G9"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gprLT_B 低值目標價變化",
-  "value": -0.01423692744514771,
+  "value": -0.02511407862391135,
   "source": "Sens!F10"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gprLT_B 高值目標價變化",
-  "value": 0.01423692744514748,
+  "value": 0.02511407862391302,
   "source": "Sens!G10"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gos27_B 低值目標價變化",
-  "value": -0.03931852729608487,
+  "value": -0.02289224849443794,
   "source": "Sens!F11"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gos27_B 高值目標價變化",
-  "value": 0.03931852729608476,
+  "value": 0.02289224849443783,
   "source": "Sens!G11"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gosLT_B 低值目標價變化",
-  "value": -0.01256578690881127,
+  "value": -0.02280693548912571,
   "source": "Sens!F12"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gosLT_B 高值目標價變化",
-  "value": 0.01256578690881405,
+  "value": 0.02280693548912738,
   "source": "Sens!G12"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "sga_fix 低值目標價變化",
-  "value": 0.03521179648813688,
+  "value": 0.02782089860246573,
   "source": "Sens!F13"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "sga_fix 高值目標價變化",
-  "value": -0.03521179648813411,
+  "value": -0.02782089860246584,
   "source": "Sens!G13"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "sga_var 低值目標價變化",
-  "value": 0.03002392650987318,
+  "value": 0.02649464752172248,
   "source": "Sens!F14"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "sga_var 高值目標價變化",
-  "value": -0.03002392650987329,
+  "value": -0.02649464752172237,
   "source": "Sens!G14"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "eff_B 低值目標價變化",
-  "value": -0.01820080930515566,
+  "value": -0.02938445313677329,
   "source": "Sens!F15"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "eff_B 高值目標價變化",
-  "value": 0.01693818428486793,
+  "value": 0.02657358813124411,
   "source": "Sens!G15"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "capcost 低值目標價變化",
-  "value": 0.001252368861038633,
+  "value": 0.0009710384303165398,
   "source": "Sens!F16"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "capcost 高值目標價變化",
-  "value": -0.002504737722077377,
+  "value": -0.001942076860631525,
   "source": "Sens!G16"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "util 低值目標價變化",
-  "value": -0.001206478520017873,
+  "value": -0.0006586767390732717,
   "source": "Sens!F17"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "util 高值目標價變化",
-  "value": 0.000902281060140453,
+  "value": 0.0006145134087840454,
   "source": "Sens!G17"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "dcnl_C 低值目標價變化",
-  "value": 0.009323248594957256,
+  "value": 0.005422684976168268,
   "source": "Sens!F18"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "dcnl_C 高值目標價變化",
-  "value": -0.009323248594957478,
+  "value": -0.005422684976168268,
   "source": "Sens!G18"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "dspr_C 低值目標價變化",
-  "value": 0.01035916510550949,
+  "value": 0.006025205529075484,
   "source": "Sens!F19"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "dspr_C 高值目標價變化",
-  "value": -0.02071833021101921,
+  "value": -0.01205041105814952,
   "source": "Sens!G19"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "dur 低值目標價變化",
-  "value": 0.002071833021101144,
+  "value": 0.001205041105814653,
   "source": "Sens!F20"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "dur 高值目標價變化",
-  "value": -0.002071833021101366,
+  "value": -0.001205041105814764,
   "source": "Sens!G20"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "etr_30 低值目標價變化",
-  "value": 0.02596158779247326,
+  "value": 0.04807394476040594,
   "source": "Sens!F21"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "etr_30 高值目標價變化",
-  "value": -0.03028851909121666,
+  "value": -0.05608626888713908,
   "source": "Sens!G21"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "ctr 低值目標價變化",
-  "value": 0.002033687825408359,
+  "value": 0.001346616031551395,
   "source": "Sens!F22"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "ctr 高值目標價變化",
-  "value": -0.003389479709013932,
+  "value": -0.002244360052586214,
   "source": "Sens!G22"
  },
  {
@@ -919,57 +989,57 @@
  {
   "page": "Carvana",
   "fig": "敏感度",
-  "label": "beta 低值目標價變化",
-  "value": 0.1939079674623336,
+  "label": "beta_ind 低值目標價變化",
+  "value": 0.1283402698252096,
   "source": "Sens!F24"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
-  "label": "beta 高值目標價變化",
-  "value": -0.03932480129414528,
+  "label": "beta_ind 高值目標價變化",
+  "value": -0.1800611354570573,
   "source": "Sens!G24"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g_tv 低值目標價變化",
-  "value": -0.01101723067145088,
+  "value": -0.06782837826631327,
   "source": "Sens!F25"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "g_tv 高值目標價變化",
-  "value": 0.01262170563356291,
+  "value": 0.09530420904091641,
   "source": "Sens!G25"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "prem 低值目標價變化",
-  "value": -0.2415448830376369,
+  "value": -0.1386752158971217,
   "source": "Sens!F26"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "prem 高值目標價變化",
-  "value": 0.2415448830376368,
+  "value": 0.1386752158971234,
   "source": "Sens!G26"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "inv_d 低值目標價變化",
-  "value": 0.004675629709726792,
+  "value": 0.005921639967541692,
   "source": "Sens!F27"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "inv_d 高值目標價變化",
-  "value": -0.004675629709726903,
+  "value": -0.005921639967540138,
   "source": "Sens!G27"
  },
  {
@@ -990,120 +1060,155 @@
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gprLT_C 低值目標價變化",
-  "value": -0.003834268483211778,
+  "value": -0.00663490615013651,
   "source": "Sens!F29"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gprLT_C 高值目標價變化",
-  "value": 0.003834268483214442,
+  "value": 0.006634906150138065,
   "source": "Sens!G29"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gosLT_C 低值目標價變化",
-  "value": -0.003378749424717276,
+  "value": -0.00602337747925219,
   "source": "Sens!F30"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "gosLT_C 高值目標價變化",
-  "value": 0.00337874942471994,
+  "value": 0.006023377479253966,
   "source": "Sens!G30"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "asp_g 低值目標價變化",
-  "value": -0.01322898415532192,
+  "value": -0.02208017777426352,
   "source": "Sens!F31"
  },
  {
   "page": "Carvana",
   "fig": "敏感度",
   "label": "asp_g 高值目標價變化",
-  "value": 0.01334404983244486,
+  "value": 0.02281370346294764,
   "source": "Sens!G31"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
-  "label": "β 取低值（1.8）的加權目標價",
-  "value": 42.4726754490789,
+  "label": "beta_ind 取低值的加權目標價",
+  "value": 68.2881036691912,
   "source": "本頁計算：Val!C85 ×（1＋Sens!F24）"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
-  "label": "成長溢價取 2 倍的加權目標價",
-  "value": 44.1673347609901,
+  "label": "beta_ind 取高值的加權目標價",
+  "value": 49.6233908171877,
+  "source": "本頁計算：Val!C85 ×（1＋Sens!G24）"
+ },
+ {
+  "page": "Carvana",
+  "fig": "圖1b",
+  "label": "prem 取高值的加權目標價",
+  "value": 68.9135833118558,
   "source": "本頁計算：Val!C85 ×（1＋Sens!G26）"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
-  "label": "成長溢價取 1 倍的加權目標價",
-  "value": 26.9816593098931,
+  "label": "prem 取低值的加權目標價",
+  "value": 52.1281015333899,
   "source": "本頁計算：Val!C85 ×（1＋Sens!F26）"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
+  "label": "g_tv 取低值的加權目標價",
+  "value": 56.4158118297852,
+  "source": "本頁計算：Val!C85 ×（1＋Sens!F25）"
+ },
+ {
+  "page": "Carvana",
+  "fig": "圖1b",
   "label": "模型基準 上檔",
-  "value": -0.540202959345462,
+  "value": -0.2177737828276749,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
-  "label": "β 取低值 1.8（原始 β 3.55 → Blume 2.71） 上檔",
-  "value": -0.4510446497469446,
+  "label": "產業 β 取低值 0.44（自算經銷商） 上檔",
+  "value": -0.11738265905142564,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Carvana",
+  "fig": "圖1b",
+  "label": "產業 β 取高值 1.31（車廠） 上檔",
+  "value": -0.35862232367600244,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Carvana",
+  "fig": "圖1b",
+  "label": "沿用 v0.4.0 的原始 β（Blume 2.71） 上檔",
+  "value": -0.5479616579230306,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
   "label": "成長溢價 2 倍（基準 1.5） 上檔",
-  "value": -0.4291413369395102,
+  "value": -0.10929839328091251,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
   "label": "成長溢價 1 倍（與同業同價） 上檔",
-  "value": -0.651264581751414,
+  "value": -0.32624917237443585,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Carvana",
+  "fig": "圖1b",
+  "label": "永續成長率 2%（基準 3%） 上檔",
+  "value": -0.2708309185758667,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
   "label": "只看倍數法 上檔",
-  "value": -0.3830476756997804,
+  "value": -0.39856507285491805,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
   "label": "只看 DCF 上檔",
-  "value": -0.6973582429911438,
+  "value": -0.036982492800431865,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
   "label": "樂觀情境機率 100% 上檔",
-  "value": -0.33008507759028183,
+  "value": 0.19954887813543243,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "Carvana",
   "fig": "圖1b",
-  "label": "WACC 降到 9.4%（倍數法不變） 上檔",
-  "value": -0.25,
-  "source": "本頁計算：目標價 ÷ 現價 − 1"
+  "label": "目標價高於放空門檻的幅度",
+  "value": 0.04296828956310028,
+  "source": "本頁計算：Val 目標價 ÷（現價 × 0.75）− 1"
  },
  {
   "page": "Carvana",
@@ -1144,14 +1249,14 @@
   "page": "Carvana",
   "fig": "命題",
   "label": "情境 B 收支關卡 FY27–31",
-  "value": 16012.3549022434,
+  "value": 16003.4458129988,
   "source": "CF!D4"
  },
  {
   "page": "Carvana",
   "fig": "命題",
   "label": "情境 C 收支關卡 FY27–31",
-  "value": 5934.48139697041,
+  "value": 5948.25725494728,
   "source": "CF!E4"
  },
  {
@@ -1165,7 +1270,7 @@
   "page": "Carvana",
   "fig": "命題",
   "label": "情境 C 期間最低現金",
-  "value": 4225.36818235584,
+  "value": 4227.92719600467,
   "source": "CF!E6"
  },
  {
@@ -1187,20 +1292,20 @@
   "fig": "命題",
   "label": "Moody's 升評門檻",
   "value": 4.0,
-  "source": "In!E148"
+  "source": "In!E152"
  },
  {
   "page": "Carvana",
   "fig": "命題",
   "label": "S&P 再升評門檻",
   "value": 1.5,
-  "source": "In!E150"
+  "source": "In!E154"
  },
  {
   "page": "Carvana",
   "fig": "命題",
   "label": "市場隱含 2030 年零售台數",
-  "value": 2613229.06929595,
+  "value": 1961201.22909177,
   "source": "Val!C93"
  },
  {
@@ -1263,43 +1368,43 @@
   "page": "Carvana",
   "fig": "圖2",
   "label": "上檔歸因：DCF",
-  "value": -0.34867912149557195,
+  "value": -0.01849124640021592,
   "source": "本頁計算：In!w_dcf ×（DCF − 現價）÷ 現價"
  },
  {
   "page": "Carvana",
   "fig": "圖2",
   "label": "上檔歸因：倍數法",
-  "value": -0.19152383784989016,
+  "value": -0.199282536427459,
   "source": "本頁計算：（1 − w_dcf）×（倍數法 − 現價）÷ 現價"
  },
  {
   "page": "Carvana",
   "fig": "表3",
   "label": "LAD EV/EBITDA",
-  "value": 11.79,
-  "source": "In!E130"
+  "value": 11.49,
+  "source": "In!E134"
  },
  {
   "page": "Carvana",
   "fig": "表3",
   "label": "LAD 來源",
-  "value": "stockanalysis.com（2026-10-25 擷取，近四季）",
-  "source": "In!H130"
+  "value": "GuruFocus LAD 摘要頁（2026-12-18 收盤，近四季）",
+  "source": "In!H134"
  },
  {
   "page": "Carvana",
   "fig": "表3",
   "label": "AN EV/EBITDA",
-  "value": 10.97,
-  "source": "In!E131"
+  "value": 10.74,
+  "source": "In!E135"
  },
  {
   "page": "Carvana",
   "fig": "表3",
   "label": "AN 來源",
-  "value": "stockanalysis.com（2026-10-23 擷取，近四季）",
-  "source": "In!H131"
+  "value": "GuruFocus AN 摘要頁（2026-12-11 收盤，近四季；預估 11.25）",
+  "source": "In!H135"
  },
  {
   "page": "Carvana",
@@ -1312,21 +1417,21 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "基準 情境 C 收支關卡",
-  "value": 5934.48139697041,
+  "value": 5948.25725494728,
   "source": "Sens!C35"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "dspr_C 低值 C 收支關卡",
-  "value": 6294.43607182308,
+  "value": 6308.63024781918,
   "source": "Sens!J19"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "dspr_C 高值 C 收支關卡",
-  "value": 5207.64425597685,
+  "value": 5220.2396004856,
   "source": "Sens!K19"
  },
  {
@@ -1347,14 +1452,14 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "gprLT_C 低值 C 收支關卡",
-  "value": 5212.26192062878,
+  "value": 5226.03777860566,
   "source": "Sens!J29"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "gprLT_C 高值 C 收支關卡",
-  "value": 6656.70087331204,
+  "value": 6670.47673128891,
   "source": "Sens!K29"
  },
  {
@@ -1375,14 +1480,14 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "gosLT_C 低值 C 收支關卡",
-  "value": 5351.04492513324,
+  "value": 5364.82078311012,
   "source": "Sens!J30"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "gosLT_C 高值 C 收支關卡",
-  "value": 6517.91786880757,
+  "value": 6531.69372678445,
   "source": "Sens!K30"
  },
  {
@@ -1403,14 +1508,14 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "sga_fix 低值 C 收支關卡",
-  "value": 6512.73588042076,
+  "value": 6526.92818396531,
   "source": "Sens!J13"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "sga_fix 高值 C 收支關卡",
-  "value": 5356.22691352005,
+  "value": 5369.58632592925,
   "source": "Sens!K13"
  },
  {
@@ -1431,14 +1536,14 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "etr_30 低值 C 收支關卡",
-  "value": 6268.77283098841,
+  "value": 6283.05287044048,
   "source": "Sens!J21"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "etr_30 高值 C 收支關卡",
-  "value": 5544.4747239494,
+  "value": 5557.66237020522,
   "source": "Sens!K21"
  },
  {
@@ -1459,14 +1564,14 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "sga_var 低值 C 收支關卡",
-  "value": 6309.37988398221,
+  "value": 6323.42531503104,
   "source": "Sens!J14"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "sga_var 高值 C 收支關卡",
-  "value": 5559.5829099586,
+  "value": 5573.08919486352,
   "source": "Sens!K14"
  },
  {
@@ -1487,14 +1592,14 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "gos27_B 低值 C 收支關卡",
-  "value": 5574.52672211773,
+  "value": 5587.88426207538,
   "source": "Sens!J11"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "gos27_B 高值 C 收支關卡",
-  "value": 6294.43607182309,
+  "value": 6308.63024781918,
   "source": "Sens!K11"
  },
  {
@@ -1515,14 +1620,14 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "tra_yrs 低值 C 收支關卡",
-  "value": 5577.07094697041,
+  "value": 5590.67462994728,
   "source": "Sens!J23"
  },
  {
   "page": "Carvana",
   "fig": "表4",
   "label": "tra_yrs 高值 C 收支關卡",
-  "value": 6113.18662197041,
+  "value": 6127.04856744728,
   "source": "Sens!K23"
  },
  {
@@ -1543,7 +1648,7 @@
   "page": "Carvana",
   "fig": "表4",
   "label": "各案 C 收支關卡最低",
-  "value": 5207.64425597685,
+  "value": 5220.2396004856,
   "source": "本頁計算：Sens!J:K 最小值"
  },
  {
@@ -1557,7 +1662,7 @@
   "page": "Carvana",
   "fig": "表5",
   "label": "市場隱含 2030 年調整後 EBITDA",
-  "value": 10299.2594792547,
+  "value": 7729.48708813017,
   "source": "Val!C91"
  },
  {
@@ -1816,63 +1921,63 @@
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2027",
-  "value": 2.9599430500001,
+  "value": 2.95945321670175,
   "source": "PL!E29"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2028",
-  "value": 4.09265696347458,
+  "value": 4.0919707287788,
   "source": "PL!F29"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2029",
-  "value": 5.31413831041923,
+  "value": 5.31082346490609,
   "source": "PL!G29"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2030",
-  "value": 6.56104120544389,
+  "value": 6.5550431715243,
   "source": "PL!H29"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2031",
-  "value": 8.01593288671765,
+  "value": 8.00692350217779,
   "source": "PL!I29"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2032",
-  "value": 9.54609981080112,
+  "value": 9.53392144488688,
   "source": "PL!J29"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2033",
-  "value": 10.4701224321543,
+  "value": 10.456018376945,
   "source": "PL!K29"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2034",
-  "value": 10.755137783867,
+  "value": 10.740569748707,
   "source": "PL!L29"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS A FY2035",
-  "value": 10.9702753271893,
+  "value": 10.9552340324796,
   "source": "PL!M29"
  },
  {
@@ -1886,63 +1991,63 @@
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2027",
-  "value": 2.45333642949767,
+  "value": 2.4532715624105,
   "source": "PL!E58"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2028",
-  "value": 3.07183553706161,
+  "value": 3.07229669126747,
   "source": "PL!F58"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2029",
-  "value": 3.63575587141516,
+  "value": 3.63453676918903,
   "source": "PL!G58"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2030",
-  "value": 4.10592828705053,
+  "value": 4.10316871727418,
   "source": "PL!H58"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2031",
-  "value": 4.7298764531453,
+  "value": 4.7255013504598,
   "source": "PL!I58"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2032",
-  "value": 5.34770821531479,
+  "value": 5.34171724602987,
   "source": "PL!J58"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2033",
-  "value": 5.93919652937648,
+  "value": 5.93164205621233,
   "source": "PL!K58"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2034",
-  "value": 6.55348761203705,
+  "value": 6.54447931191241,
   "source": "PL!L58"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS B FY2035",
-  "value": 7.02203211008128,
+  "value": 7.01173847974273,
   "source": "PL!M58"
  },
  {
@@ -1956,63 +2061,63 @@
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2027",
-  "value": 0.531825411160848,
+  "value": 0.533885375129574,
   "source": "PL!E87"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2028",
-  "value": 0.806663308605386,
+  "value": 0.809078564931863,
   "source": "PL!F87"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2029",
-  "value": 1.14715917018679,
+  "value": 1.15035111668957,
   "source": "PL!G87"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2030",
-  "value": 1.5528289642512,
+  "value": 1.55521547469284,
   "source": "PL!H87"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2031",
-  "value": 1.7544222140798,
+  "value": 1.75607240703796,
   "source": "PL!I87"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2032",
-  "value": 1.94623038325588,
+  "value": 1.9471545642558,
   "source": "PL!J87"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2033",
-  "value": 2.12444046604045,
+  "value": 2.12466784451459,
   "source": "PL!K87"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2034",
-  "value": 2.35411691065264,
+  "value": 2.35369660226312,
   "source": "PL!L87"
  },
  {
   "page": "Carvana",
   "fig": "圖6",
   "label": "EPS C FY2035",
-  "value": 2.48433343639064,
+  "value": 2.4833346007577,
   "source": "PL!M87"
  },
  {
@@ -2250,7 +2355,7 @@
   "page": "Carvana",
   "fig": "圖6",
   "label": "現價 ÷ 基準 FY2030 EPS",
-  "value": 18.843485465640782,
+  "value": 18.85615857673006,
   "source": "本頁計算：Val!C86 ÷ PL 基準 FY2030 EPS"
  },
  {
@@ -2754,35 +2859,35 @@
   "page": "Carvana",
   "fig": "表6",
   "label": "利息費用（淨） FY2027",
-  "value": 361.032467859232,
+  "value": 361.115541958375,
   "source": "PL!E52"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "利息費用（淨） FY2028",
-  "value": 329.679803289879,
+  "value": 329.075476789879,
   "source": "PL!F52"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "利息費用（淨） FY2029",
-  "value": 330.352454756194,
+  "value": 331.988083576244,
   "source": "PL!G52"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "利息費用（淨） FY2030",
-  "value": 357.55922407995,
+  "value": 361.35194985794,
   "source": "PL!H52"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "利息費用（淨） FY2031",
-  "value": 384.943924763771,
+  "value": 390.957023210785,
   "source": "PL!I52"
  },
  {
@@ -2852,35 +2957,35 @@
   "page": "Carvana",
   "fig": "表6",
   "label": "稅前淨利 FY2027",
-  "value": 3141.94335914077,
+  "value": 3141.86028504163,
   "source": "PL!E54"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "稅前淨利 FY2028",
-  "value": 4025.53331426562,
+  "value": 4026.13764076562,
   "source": "PL!F54"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "稅前淨利 FY2029",
-  "value": 4877.97246081534,
+  "value": 4876.33683199529,
   "source": "PL!G54"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "稅前淨利 FY2030",
-  "value": 5643.1477798853,
+  "value": 5639.35505410731,
   "source": "PL!H54"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "稅前淨利 FY2031",
-  "value": 6500.69605206677,
+  "value": 6494.68295361976,
   "source": "PL!I54"
  },
  {
@@ -2901,35 +3006,35 @@
   "page": "Carvana",
   "fig": "表6",
   "label": "所得稅 FY2027",
-  "value": 377.033203096892,
+  "value": 377.023234204995,
   "source": "PL!E55"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "所得稅 FY2028",
-  "value": 563.574663997187,
+  "value": 563.659269707187,
   "source": "PL!F55"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "所得稅 FY2029",
-  "value": 780.475593730454,
+  "value": 780.213893119246,
   "source": "PL!G55"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "所得稅 FY2030",
-  "value": 1015.76660037935,
+  "value": 1015.08390973932,
   "source": "PL!H55"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "所得稅 FY2031",
-  "value": 1170.12528937202,
+  "value": 1169.04293165156,
   "source": "PL!I55"
  },
  {
@@ -2950,35 +3055,35 @@
   "page": "Carvana",
   "fig": "表6",
   "label": "淨利（合併） FY2027",
-  "value": 2764.91015604388,
+  "value": 2764.83705083663,
   "source": "PL!E56"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "淨利（合併） FY2028",
-  "value": 3461.95865026844,
+  "value": 3462.47837105844,
   "source": "PL!F56"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "淨利（合併） FY2029",
-  "value": 4097.49686708488,
+  "value": 4096.12293887604,
   "source": "PL!G56"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "淨利（合併） FY2030",
-  "value": 4627.38117950595,
+  "value": 4624.271144368,
   "source": "PL!H56"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "淨利（合併） FY2031",
-  "value": 5330.57076269475,
+  "value": 5325.6400219682,
   "source": "PL!I56"
  },
  {
@@ -2992,35 +3097,35 @@
   "page": "Carvana",
   "fig": "表6",
   "label": "每股盈餘 FY2027",
-  "value": 2.45333642949767,
+  "value": 2.4532715624105,
   "source": "PL!E58"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "每股盈餘 FY2028",
-  "value": 3.07183553706161,
+  "value": 3.07229669126747,
   "source": "PL!F58"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "每股盈餘 FY2029",
-  "value": 3.63575587141516,
+  "value": 3.63453676918903,
   "source": "PL!G58"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "每股盈餘 FY2030",
-  "value": 4.10592828705053,
+  "value": 4.10316871727418,
   "source": "PL!H58"
  },
  {
   "page": "Carvana",
   "fig": "表6",
   "label": "每股盈餘 FY2031",
-  "value": 4.7298764531453,
+  "value": 4.7255013504598,
   "source": "PL!I58"
  },
  {
@@ -4090,176 +4195,176 @@
  {
   "page": "Carvana",
   "fig": "表8",
-  "label": "beta 低",
-  "value": 1.8,
-  "source": "In!D125"
+  "label": "beta_ind 低",
+  "value": 0.44,
+  "source": "In!D126"
  },
  {
   "page": "Carvana",
   "fig": "表8",
-  "label": "beta 基準",
-  "value": 2.7085,
-  "source": "In!E125"
+  "label": "beta_ind 基準",
+  "value": 0.71,
+  "source": "In!E126"
  },
  {
   "page": "Carvana",
   "fig": "表8",
-  "label": "beta 高",
-  "value": 3.0,
-  "source": "In!F125"
+  "label": "beta_ind 高",
+  "value": 1.31,
+  "source": "In!F126"
  },
  {
   "page": "Carvana",
   "fig": "表8",
-  "label": "beta 標記",
-  "value": "Derived",
-  "source": "In!G125"
+  "label": "beta_ind 標記",
+  "value": "Analogy",
+  "source": "In!G126"
  },
  {
   "page": "Carvana",
   "fig": "表8",
-  "label": "beta 來源",
-  "value": "比照 Oracle v0.4 修正一的方法",
-  "source": "In!H125"
+  "label": "beta_ind 來源",
+  "value": "Damodaran Betas by Sector（2026-01 資料）Retail (Automotive)：34 家，槓桿 β 0.94、D/E 45.36%、稅率 10.77%、無槓桿 0.70、現金校正 0.71",
+  "source": "In!H126"
  },
  {
   "page": "Carvana",
   "fig": "表8",
   "label": "prem 低",
   "value": 1.0,
-  "source": "In!D132"
+  "source": "In!D136"
  },
  {
   "page": "Carvana",
   "fig": "表8",
   "label": "prem 基準",
   "value": 1.5,
-  "source": "In!E132"
+  "source": "In!E136"
  },
  {
   "page": "Carvana",
   "fig": "表8",
   "label": "prem 高",
   "value": 2.0,
-  "source": "In!F132"
+  "source": "In!F136"
  },
  {
   "page": "Carvana",
   "fig": "表8",
   "label": "prem 標記",
   "value": "Assumed",
-  "source": "In!G132"
+  "source": "In!G136"
  },
  {
   "page": "Carvana",
   "fig": "表8",
   "label": "prem 來源",
   "value": "Carvana 台數成長約為同業數倍（判斷）；市場現值 EV／近四季調整後 EBITDA 約 25x",
-  "source": "In!H132"
+  "source": "In!H136"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 A FY2027",
-  "value": 2617.2833821883,
+  "value": 2616.67488120714,
   "source": "CF!E30"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 A FY2028",
-  "value": 3637.41605202911,
+  "value": 3636.54374399762,
   "source": "CF!F30"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 A FY2029",
-  "value": 4312.60517412459,
+  "value": 4308.86934323128,
   "source": "CF!G30"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 A FY2030",
-  "value": 5557.46345006132,
+  "value": 5550.70366583394,
   "source": "CF!H30"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 A FY2031",
-  "value": 7024.30416501989,
+  "value": 7014.15058864347,
   "source": "CF!I30"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 B FY2027",
-  "value": 2268.23331195035,
+  "value": 2268.15273007418,
   "source": "CF!E68"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 B FY2028",
-  "value": 2831.02470152576,
+  "value": 2831.61089823076,
   "source": "CF!F68"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 B FY2029",
-  "value": 3051.7418907845,
+  "value": 3050.36796257565,
   "source": "CF!G68"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 B FY2030",
-  "value": 3585.39444017714,
+  "value": 3582.28440503919,
   "source": "CF!H68"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 B FY2031",
-  "value": 4275.96055780561,
+  "value": 4271.02981707905,
   "source": "CF!I68"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 C FY2027",
-  "value": 371.122822012963,
+  "value": 373.681835661795,
   "source": "CF!E106"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 C FY2028",
-  "value": 1142.04336473797,
+  "value": 1145.11352062581,
   "source": "CF!F106"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 C FY2029",
-  "value": 1352.33953048966,
+  "value": 1355.9368541983,
   "source": "CF!G106"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 C FY2030",
-  "value": 1419.29014495944,
+  "value": 1421.97974222717,
   "source": "CF!H106"
  },
  {
   "page": "Carvana",
   "fig": "圖8",
   "label": "收支關卡 C FY2031",
-  "value": 1649.68553477037,
+  "value": 1651.5453022342,
   "source": "CF!I106"
  },
  {
@@ -5267,7 +5372,7 @@
   "page": "Carvana",
   "fig": "表11",
   "label": "加權目標價 vs 分析師平均 模型",
-  "value": 35.5744970354416,
+  "value": 60.5208424226228,
   "source": "Recon!C17"
  },
  {
@@ -5302,7 +5407,7 @@
   "page": "Carvana",
   "fig": "表11",
   "label": "市場隱含 EV ÷ TTM 調整後 EBITDA vs 同業中位數 外部",
-  "value": 11.38,
+  "value": 11.115,
   "source": "Recon!D18"
  },
  {
@@ -5380,147 +5485,189 @@
   "fig": "表12",
   "label": "rf 項目",
   "value": "無風險利率（美國 10 年期公債，2026-10-26）",
-  "source": "In!B123"
+  "source": "In!B124"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "rf 來源",
   "value": "Advisor Perspectives《Treasury Yields Snapshot: December 11, 2026》：10 年期 4.88%",
-  "source": "In!H123"
+  "source": "In!H124"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "rf 標記",
   "value": "Verified",
-  "source": "In!G123"
+  "source": "In!G124"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "an_tgt 項目",
   "value": "分析師平均目標價（21 位）",
-  "source": "In!B147"
+  "source": "In!B151"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "an_tgt 來源",
   "value": "MarketBeat 彙整（Defense World 2026-12-14 轉載）：24 位分析師平均 82.21（1 強力買進、17 買進、6 持有）",
-  "source": "In!H147"
+  "source": "In!H151"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "an_tgt 標記",
   "value": "Interested-party",
-  "source": "In!G147"
+  "source": "In!G151"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "sp_lev 項目",
   "value": "S&P 正向門檻：債務／EBITDA 低於",
-  "source": "In!B150"
+  "source": "In!B154"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "sp_lev 來源",
   "value": "S&P 2026-12-04 升 Carvana 至 BB、展望穩定（Investing.com 報導）：債務／EBITDA 趨近 1.5x 且 FOCF／債務持續高於 25% 才會再升",
-  "source": "In!H150"
+  "source": "In!H154"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "sp_lev 標記",
   "value": "Interested-party",
-  "source": "In!G150"
+  "source": "In!G154"
+ },
+ {
+  "page": "Carvana",
+  "fig": "表12",
+  "label": "beta_ind 項目",
+  "value": "產業無槓桿 β（汽車零售，現金校正）",
+  "source": "In!B126"
+ },
+ {
+  "page": "Carvana",
+  "fig": "表12",
+  "label": "beta_ind 來源",
+  "value": "Damodaran Betas by Sector（2026-01 資料）Retail (Automotive)：34 家，槓桿 β 0.94、D/E 45.36%、稅率 10.77%、無槓桿 0.70、現金校正 0.71",
+  "source": "In!H126"
+ },
+ {
+  "page": "Carvana",
+  "fig": "表12",
+  "label": "beta_ind 標記",
+  "value": "Analogy",
+  "source": "In!G126"
+ },
+ {
+  "page": "Carvana",
+  "fig": "表12",
+  "label": "cash_y 項目",
+  "value": "現金利息收益率",
+  "source": "In!B104"
+ },
+ {
+  "page": "Carvana",
+  "fig": "表12",
+  "label": "cash_y 來源",
+  "value": "SOFR 減差距；跟著 SOFR 連動（v0.4.1 起；Andy 2026-12-19 同意）",
+  "source": "In!H104"
+ },
+ {
+  "page": "Carvana",
+  "fig": "表12",
+  "label": "cash_y 標記",
+  "value": "Derived",
+  "source": "In!G104"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "beta_raw 項目",
   "value": "原始 Beta（5 年）",
-  "source": "In!B124"
+  "source": "In!B125"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "beta_raw 來源",
   "value": "stockanalysis.com 統計頁（2026-10-27 擷取）",
-  "source": "In!H124"
+  "source": "In!H125"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "beta_raw 標記",
   "value": "Interested-party",
-  "source": "In!G124"
+  "source": "In!G125"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "peer_lad 項目",
   "value": "同業 EV/EBITDA：Lithia（LAD）",
-  "source": "In!B130"
+  "source": "In!B134"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "peer_lad 來源",
-  "value": "stockanalysis.com（2026-10-25 擷取，近四季）",
-  "source": "In!H130"
+  "value": "GuruFocus LAD 摘要頁（2026-12-18 收盤，近四季）",
+  "source": "In!H134"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "peer_lad 標記",
   "value": "Verified",
-  "source": "In!G130"
+  "source": "In!G134"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "peer_an 項目",
   "value": "同業 EV/EBITDA：AutoNation（AN）",
-  "source": "In!B131"
+  "source": "In!B135"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "peer_an 來源",
-  "value": "stockanalysis.com（2026-10-23 擷取，近四季）",
-  "source": "In!H131"
+  "value": "GuruFocus AN 摘要頁（2026-12-11 收盤，近四季；預估 11.25）",
+  "source": "In!H135"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "peer_an 標記",
   "value": "Verified",
-  "source": "In!G131"
+  "source": "In!G135"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "moody_lev 項目",
   "value": "Moody's 升評門檻：債務／EBITDA 低於",
-  "source": "In!B148"
+  "source": "In!B152"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "moody_lev 來源",
   "value": "Moody's 2025-10-02 升 B2、展望正向（Investing.com 報導）",
-  "source": "In!H148"
+  "source": "In!H152"
  },
  {
   "page": "Carvana",
   "fig": "表12",
   "label": "moody_lev 標記",
   "value": "Interested-party",
-  "source": "In!G148"
+  "source": "In!G152"
  },
  {
   "page": "Carvana",
@@ -5581,8 +5728,15 @@
  {
   "page": "Carvana",
   "fig": "待決定",
-  "label": "現金收益率",
-  "value": 0.035,
+  "label": "現金收益率差距",
+  "value": 0.0043,
   "source": "In!E103"
+ },
+ {
+  "page": "Carvana",
+  "fig": "待決定",
+  "label": "現金收益率",
+  "value": 0.0375,
+  "source": "In!E104"
  }
 ]
